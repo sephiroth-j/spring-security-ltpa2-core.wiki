@@ -1,5 +1,5 @@
 * [Home](.)
 * [The anatomy of a LTPA2 token](The-anatomy-of-a-LTPA2-token)
-  1. [What is an LTPA Token?](What-is-an-LTPA-Token%3F)
+  1. [What is a LTPA Token?](What-is-a-LTPA-Token%3F)
 * [FAQ](Faq)
 * [Links](Links)

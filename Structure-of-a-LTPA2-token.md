@@ -39,17 +39,17 @@ expire:1519043460000$u:user\:LdapRegistry/CN=fae6d87c-c642-45a6-9f09-915c7fd8b08
 # Internal structure
 Let's have closer look at the components of a LTPA token. A token consists of three parts: body, expire and signature. All parts are separated by a percent sign `%`.
 
-[[https://github.com/sephiroth-j/spring-security-ltpa2-core/blob/master/src/site/asiidoc/token-parts.png|alt=token parts]]
+[[https://raw.githubusercontent.com/sephiroth-j/spring-security-ltpa2-core/master/src/site/resources/images/token-parts.png|alt=token parts]]
 
 ## Expire
 The expire part is the unix timestamp of the last validity date ... **in milliseconds**! I don not know why IBM did that. Maybe they thought seconds would not be precise enough? But that just makes the next point more funnier: **the last three digits are always 000** thus they are back at the precision of seconds!
 
 ## Body
-The body contains the actual token payload. It consists of a simple key-value pairs with each pair separated by a dollar sign `$` while key and value are delimited by colon `:`. If a value contains one of those special characters it must be escaped by preceding a backslash `\` (_look at the word "user" in the example above_). So, the body is nothing more than a [Java properties file](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/Properties.html#load(java.io.Reader)) with `:` instead of `=` and `$` instead of a line terminator character (e.g. `\n`).
+The body contains the actual token payload. It consists of simple key-value pairs with each pair separated by a dollar sign `$` while key and value are delimited by colon `:`. If a value contains one of those special characters it must be escaped by preceding a backslash `\` (_look at the word "user" in the example above_). So, the body is nothing more than a [Java properties file](https://docs.oracle.com/en/java/javase/12/docs/api/java.base/java/util/Properties.html#load(java.io.Reader)) with `:` instead of `=` and `$` instead of a line terminator character (e.g. `\n`).
 
-The body can contain any property you want. The only required property is `u` - it contains the distinguished name (DN) of the authenticated user in the LDAP directory. This information is required to build up the security context in your application. The WebSphere Application Server (_or your Spring application_) will have to search for that user in the LDAP, assigns groups/roles and finally sets up the security context. **That's why the authentication gateway (e.g. IBM DataPower®) and web server must have access to the same LDAP directory.** Another key-value in body is `expire` - while it is optional it should be part of the body and have the same value as the expire part of the token.
+The body can contain any property you want. The only required property is `u` - it contains the distinguished name (DN) of the authenticated user in the LDAP directory. This information is required to build up the security context in your application. The WebSphere Application Server (_or your Spring application_) will have to search for that user in the LDAP, assigns groups/roles and finally sets up the security context. **That's why the authentication gateway (e.g. IBM DataPower®) and application server must have access to the same LDAP directory.** Another key-value in body is `expire` - while it is optional it should be part of the body and have the same value as the expire part of the token.
 
-[[https://github.com/sephiroth-j/spring-security-ltpa2-core/blob/master/src/site/asiidoc/body-parts.png|alt=body parts]]
+[[https://raw.githubusercontent.com/sephiroth-j/spring-security-ltpa2-core/master/src/site/resources/images/body-parts.png|alt=body parts]]
 
 ## Signature
 The signature part is a digital SHA1-RSA signature of the body part and is base64 encoded as well. It is created by the issuer of the token. You need the public key of the issuer to verify the integrity of the token body. But there is at least one flaw: **the expire part is not covered by the signature** and could be changed without notice! Thus it _should_ be read from the content of the body, if present.

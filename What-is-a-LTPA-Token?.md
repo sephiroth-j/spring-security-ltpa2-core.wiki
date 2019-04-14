@@ -9,4 +9,4 @@
 
 > LTPA can be used with WebSphere® Application Server and Worklight®. The servers must all use the same LDAP server for user authentication.
 
-[[https://github.com/sephiroth-j/spring-security-ltpa2-core/blob/master/src/site/asiidoc/token workflow in sso.gif|alt=token workflow in sso]]
+[[https://raw.githubusercontent.com/sephiroth-j/spring-security-ltpa2-core/master/src/site/resources/images/token-workflow-in-sso.png|alt=token workflow in sso]]

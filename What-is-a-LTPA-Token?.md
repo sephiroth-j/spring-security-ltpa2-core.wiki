@@ -1,4 +1,4 @@
-# What is an LTPA Token?
+# What is a LTPA Token?
 > Lightweight Third Party Authentication (LTPA) is a single sign-on credential format.
 
 > The Lightweight Third Party Authentication (LTPA) token is a specific **type of binary security token**. The web services security implementation **for WebSphere Application Server**, Version 5 and later supports the LTPA Version 1 token. WebSphere Application Server Version 7 and later supports the **LTPA Version 2** token using the JAX-WS runtime environment.

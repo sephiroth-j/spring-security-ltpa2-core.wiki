@@ -18,5 +18,8 @@ You will need `com.ibm.websphere.ltpa.3DESKey` and `com.ibm.websphere.ltpa.Priva
 * `com.ibm.websphere.ltpa.PrivateKey` is your encrypted private key that you will need if want to send an LTPA2-Token.
 * `com.ibm.websphere.ltpa.PublicKey` is the corresponding public key that the receiver of the token you created needs to verify the token signature. That's not what you need, unless you want send tokens to yourself. You need the public key from the service that sends you LTPA2-tokens. Speak with the administrator of that service, he can give it to you.
 
-### Where do I find the password for the shared key?
-In the attribute `keysPassword` in your server configuration. If it is xor encoded (which it probably is), you can decode it. There is [this little tutorial](http://www.devops-insight.com/2014/08/how-to-decode-websphere-passwords.html) that will help you to do so. Or [you can use this site](https://strelitzia.net/wasXORdecoder/wasXORdecoder.html) which has a JavaScript implementation (_check the source of the page_). Or [just google it](https://lmgtfy.com/?q=decode+Websphere+passwords)!
+### Where do I find the password for the shared key and the private key?
+In the attribute `keysPassword` in your server configuration. If it is xor encoded (which it probably is), you can decode it. There is [this little tutorial](http://www.devops-insight.com/2014/08/how-to-decode-websphere-passwords.html) that will help you to do so. Or [you can use this site](https://strelitzia.net/wasXORdecoder/wasXORdecoder.html) which has a JavaScript implementation (_check the source of the page_). Or [just google it!](https://lmgtfy.com/?q=decode+Websphere+passwords)
+
+### How do I decrypt the encrypted keys?
+`com.ibm.websphere.ltpa.3DESKey` and `com.ibm.websphere.ltpa.PrivateKey` are encrypted with the [password](#where-do-i-find-the-password-for-the-shared-key-and-the-private-key). The utility class `LtpaKeyUtils` provides methods for restoring the keys including decrypting the private key (`decryptPrivateKey`) and the shared key (`decryptSharedKey`).

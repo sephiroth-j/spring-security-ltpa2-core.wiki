@@ -1,5 +1,5 @@
 # External Structure
-How does such a token look like? Well, [as described here](What-is-a-LTPA-Token%3F), it is _binary_ and it is using some sort of security. Since it send over http as a cookie (_named "LtpaToken"_), it is **base64 encoded**. So here is an example.
+How does such a token look like? Well, [as described here](What-is-a-LTPA-Token%3F), it is _binary_ and it is using some sort of security. Since it is send over http as a cookie (_named "LtpaToken"_), it is **base64 encoded**. So here is an example.
 
 ```
 Wl3qcMXdvCZjScDwB18/5VYujKDYsptVWXwNVW2yKuZw6h5Kg4amiGDeQCh2xmtNVPgCkzyk66ZWrdY70+nQEe+gotHjJtrcoW/VnbbQAwrQE5GojqK+1RdjvnwmQ9QULqcYAItw4ggZ2JF3CRR5uZ3NSFgkZpzkcMbfuYSWipNXsqEUHKONUlrg0Oc6lNKqWknx87HoPKmTnkGD5gdecu1FJCKUXSk1tanAjN3RaEWY8woxMIJQEMw/yeOrA9Fe+1nWjGAR5ITgkm+whpXfzl3n3g7kWHaBJf8DUUlKRsww4oCe3+t85b1WqoTC6FZw2qovLwn3ioRm1eIBDPO+KQZD60Ps4f+QEOjFzkLQC2f6BlZKc8KMHhffRQRpBgOD6kYV/wGDRHuvkK5vMAeJtQ==
